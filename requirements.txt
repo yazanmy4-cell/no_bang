@@ -6,6 +6,7 @@ aiohttp>=3.9.0
 httpx>=0.25.0
 protobuf>=4.24.0
 protobuf-decoder>=0.0.3
+google-play-scraper>=1.2.7
 cfonts>=1.0.0
 colorama>=0.4.6
 uvloop>=0.19.0 ; sys_platform != "win32"
