@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>FF GLORY • Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/umd/lucide.min.js"></script>
+<script>
+(function(){
+  var t = "dark";
+  try { t = localStorage.getItem("ffg-theme") === "light" ? "light" : "dark"; } catch (e) {}
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<style>
+html[data-theme="dark"]{
+  --bg:#000000;--surface:#0b0b0b;--surface-2:#131313;--surface-3:#1b1b1b;
+  --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.15);
+  --text:#f5f5f5;--text-2:#a3a3a3;--text-3:#666666;
+  --ok:#34d399;--warn:#fbbf24;--err:#f87171;--info:#5eead4;
+  --btn:#f5f5f5;--btn-fg:#000000;--topbar:rgba(0,0,0,.82);
+  --shadow:0 24px 60px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#ffffff;--surface:#f4f4f4;--surface-2:#ffffff;--surface-3:#e9e9e9;
+  --border:rgba(0,0,0,.07);--border-strong:rgba(0,0,0,.14);
+  --text:#0a0a0a;--text-2:#525252;--text-3:#8f8f8f;
+  --ok:#059669;--warn:#b45309;--err:#dc2626;--info:#0f766e;
+  --btn:#0a0a0a;--btn-fg:#ffffff;--topbar:rgba(255,255,255,.88);
+  --shadow:0 24px 60px rgba(0,0,0,.12);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;scroll-padding-top:140px}
+body{min-height:100vh;padding-bottom:48px;background:var(--bg);color:var(--text);font:400 14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .3s ease,color .3s ease}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.lucide{width:16px;height:16px;flex-shrink:0}
+.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.t-sun{display:none}
+html[data-theme="light"] .t-sun{display:block}
+html[data-theme="light"] .t-moon{display:none}
+.num{font-variant-numeric:tabular-nums}
+
+.gate{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.gate-theme{position:absolute;top:16px;right:16px}
+.gate-card{width:100%;max-width:380px;padding:30px 28px;border-radius:20px;background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow);animation:rise .5s ease both}
+.gate-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.gate-title{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.gate-sub{font-size:12px;color:var(--text-2);margin-top:2px}
+.gate-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:20px;font-size:11.5px;color:var(--text-3)}
+.gate-note .lucide{width:14px;height:14px}
+.err{min-height:20px;margin-top:10px;font-size:13px;font-weight:500;color:var(--err);text-align:center}
+
+.brand-mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border-strong);flex-shrink:0}
+.brand-mark .lucide{width:20px;height:20px;color:var(--text)}
+
+.shell{max-width:1200px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:12px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--topbar);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tb-left,.tb-right{display:flex;align-items:center;gap:12px;min-width:0}
+.tb-left .brand-mark{width:38px;height:38px;border-radius:11px}
+.tb-left .brand-mark .lucide{width:18px;height:18px}
+.tb-name{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.tb-sub{font-size:11.5px;color:var(--text-2);margin-top:1px}
+
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:26px 0 18px}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.title{margin-top:4px;font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.02em}
+.intro-copy{margin-top:4px;font-size:13px;color:var(--text-2)}
+.tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search{position:relative;display:flex;align-items:center;min-width:240px}
+.search .lucide{position:absolute;left:12px;width:15px;height:15px;color:var(--text-3);pointer-events:none}
+.search input{width:100%;height:38px;padding:0 12px 0 36px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);font-size:13px;outline:none;transition:border-color .2s ease}
+.search input:focus{border-color:var(--text)}
+.search input::placeholder{color:var(--text-3)}
+
+.admin-nav{position:sticky;top:76px;z-index:90;display:flex;gap:4px;overflow-x:auto;padding:6px;margin-bottom:16px;border-radius:14px;background:var(--topbar);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);scrollbar-width:none}
+.admin-nav::-webkit-scrollbar{display:none}
+.admin-nav a{flex:0 0 auto;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:500;color:var(--text-2);white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.admin-nav a .lucide{width:15px;height:15px}
+.admin-nav a:hover{color:var(--text);background:var(--surface-2)}
+.admin-nav a.active{color:var(--btn-fg);background:var(--btn)}
+
+.bulk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{min-width:0;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.stat .lbl{font-size:12px;color:var(--text-2);font-weight:500}
+.stat .val{margin-top:10px;font-size:22px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+.card{min-width:0;margin-bottom:16px;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;scroll-margin-top:150px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.grid>.card{margin-bottom:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--border)}
+.card-l{display:flex;align-items:center;gap:10px;min-width:0}
+.card-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--surface-3);flex-shrink:0}
+.card-ic .lucide{width:16px;height:16px}
+.card-title{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.card-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-body{padding:18px}
+.create-user{display:none;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.create-user.show{display:block}
+.create-grid{display:grid;grid-template-columns:1fr 1fr 110px auto;gap:10px;align-items:end}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.field label{font-size:12px;font-weight:500;color:var(--text-2)}
+.input{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);font-size:14px;outline:none;transition:border-color .2s ease}
+textarea.input{height:auto;min-height:92px;padding:10px 12px;resize:vertical}
+.input:focus{border-color:var(--text)}
+.input::placeholder{color:var(--text-3)}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field .input{width:100%}
+
+.info{display:flex;gap:10px;margin-bottom:14px;padding:11px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;line-height:1.55;color:var(--text-2)}
+.info .lucide{margin-top:2px;color:var(--text-2)}
+.info b{color:var(--text);font-weight:600}
+
+.msg{display:none;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:500}
+.msg.show{display:flex}
+.msg.ok{color:var(--ok);background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25)}
+.msg.err{color:var(--err);background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25)}
+
+.scroll{max-height:420px;overflow-y:auto;padding:14px}
+.scroll::-webkit-scrollbar{width:6px}
+.scroll::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:10px}
+.scroll.short{max-height:300px}
+.scroll.mid{max-height:260px}
+.scroll.tiny{max-height:220px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);min-width:0}
+.row-main{flex:1 1 180px;min-width:0}
+.row-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.row-code{font-size:13.5px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.row-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11.5px;color:var(--text-3);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.row-meta b{color:var(--text);font-weight:600}
+.row-meta .used{color:var(--err)}
+.row-meta .free{color:var(--ok)}
+.row-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;border:1px solid var(--border-strong);font-size:10.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
+.empty{padding:34px 16px;text-align:center;font-size:13px;color:var(--text-3)}
+.empty .lucide{display:block;width:30px;height:30px;margin:0 auto 10px;color:var(--text-3)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);font-size:13px;font-weight:500;white-space:nowrap;transition:background-color .2s ease,opacity .2s ease,transform .15s ease}
+.btn:hover{background:var(--surface-3)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn .lucide{width:15px;height:15px}
+.btn.primary{background:var(--btn);color:var(--btn-fg);border-color:transparent;font-weight:600}
+.btn.primary:hover{opacity:.9;background:var(--btn)}
+.btn.danger{color:var(--err)}
+.btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.btn.sm .lucide{width:14px;height:14px}
+.btn.block{width:100%;height:46px;font-weight:600}
+.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;transition:background-color .2s ease,transform .15s ease}
+.act:hover{background:var(--surface-3)}
+.act:active{transform:scale(.97)}
+.act .lucide{width:14px;height:14px}
+.act.primary{background:var(--btn);color:var(--btn-fg);border-color:transparent;font-weight:600}
+.act.danger{color:var(--err)}
+.act.icon{width:30px;padding:0}
+.icon-btn{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-2);transition:background-color .2s ease,color .2s ease}
+.icon-btn:hover{color:var(--text);background:var(--surface-3)}
+.icon-btn .lucide{width:16px;height:16px}
+.icon-btn.ghost{border:0;background:transparent;width:34px;height:34px}
+.chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border);font-size:12px;font-weight:500;color:var(--text-2);white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.chip:hover{color:var(--text)}
+.chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.log{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-bottom:4px;padding:7px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;line-height:1.5;color:var(--text-2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.log .t{color:var(--text-3)}
+.log .m{color:var(--text-2)}
+.log.success .m,.log.ok .m{color:var(--ok)}
+.log.warning .m{color:var(--warn)}
+.log.error .m{color:var(--err)}
+
+.overlay{position:fixed;inset:0;z-index:650;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html[data-theme="light"] .overlay{background:rgba(255,255,255,.6)}
+.overlay.active{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pop{width:min(380px,100%);padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow)}
+.pop-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pop-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;background:var(--surface-2);border:1px solid var(--border-strong)}
+.pop-ey{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.pop-tt{margin-top:2px;font-size:15px;font-weight:600}
+.pop-msg{margin-bottom:14px;font-size:13px;line-height:1.6;color:var(--text-2);overflow-wrap:anywhere}
+.pop-input{margin-bottom:14px}
+.pop-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pop-acts .btn{height:40px}
+.pop-acts .btn.ok{background:var(--err);color:#ffffff;border-color:transparent;font-weight:600}
+
+.toasts{position:fixed;top:16px;right:16px;z-index:900;display:flex;flex-direction:column;gap:8px;width:min(340px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface-3);border:1px solid var(--border-strong);box-shadow:var(--shadow);font-size:13px;font-weight:500;animation:toast-in .25s ease;transition:opacity .3s ease}
+.toast .lucide{width:16px;height:16px;color:var(--text-2)}
+.toast.success .lucide{color:var(--ok)}
+.toast.error .lucide{color:var(--err)}
+@keyframes toast-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+@media (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .shell{padding:0 12px}
+  .topbar{top:8px;padding:10px 12px}
+  .admin-nav{top:70px}
+  .search{min-width:0;width:100%}
+  .tools-row{width:100%}
+  .tools-row .btn{flex:0 0 auto}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form2,.create-grid{grid-template-columns:minmax(0,1fr)}
+  .input{font-size:16px}
+  .scroll{max-height:50svh}
+  .overlay{align-items:flex-end;padding:0}
+  .pop{max-width:100%;border-radius:18px 18px 0 0}
+  .gate-card{padding:26px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="gate" id="login-screen">
+  <button class="icon-btn gate-theme" type="button" data-theme-toggle aria-label="Toggle theme">
+    <i data-lucide="moon" class="t-moon"></i>
+    <i data-lucide="sun" class="t-sun"></i>
+  </button>
+  <section class="gate-card">
+    <div class="gate-head">
+      <div class="brand-mark"><i data-lucide="crown"></i></div>
+      <div>
+        <div class="gate-title">FF GLORY Admin</div>
+        <div class="gate-sub">Master access</div>
+      </div>
+    </div>
+    <form id="login-form" novalidate>
+      <div class="field" style="margin-bottom:0">
+        <div style="position:relative">
+          <i data-lucide="lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-3);pointer-events:none"></i>
+          <input id="pw" class="input" type="password" placeholder="Admin password" autocomplete="current-password" aria-label="Admin password" style="height:48px;padding:0 46px 0 42px;letter-spacing:.06em">
+          <button class="icon-btn ghost" id="pw-toggle" type="button" aria-label="Show password" aria-pressed="false" style="position:absolute;right:7px;top:50%;transform:translateY(-50%)"><i data-lucide="eye"></i></button>
+        </div>
+      </div>
+      <div id="lg-err" class="err" role="alert" aria-live="polite"></div>
+      <button class="btn primary block" id="login-btn" type="submit" style="margin-top:10px"><i data-lucide="unlock"></i><span>Unlock admin</span></button>
+    </form>
+    <div class="gate-note"><i data-lucide="shield"></i><span>Protected access · secure session</span></div>
+  </section>
+</main>
+
+<div id="admin-content" hidden>
+<div class="shell">
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="brand-mark"><i data-lucide="crown"></i></div>
+      <div>
+        <div class="tb-name">FF GLORY Admin</div>
+        <div class="tb-sub">Master control</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+        <i data-lucide="moon" class="t-moon"></i>
+        <i data-lucide="sun" class="t-sun"></i>
+      </button>
+      <button class="btn danger" id="logout-btn" type="button"><i data-lucide="log-out"></i>Exit</button>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div>
+      <div class="kicker">FF GLORY · Administration</div>
+      <h1 class="title">Welcome to your control room</h1>
+      <p class="intro-copy">Manage users, credits, notices, and launches from one place.</p>
+    </div>
+    <div class="tools-row">
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input id="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records" autocomplete="off">
+      </div>
+      <button class="btn" id="refresh-admin" type="button"><i data-lucide="refresh-cw"></i>Refresh data</button>
+    </div>
+  </section>
+
+  <nav class="admin-nav" aria-label="Admin sections">
+    <a class="active" href="#overview"><i data-lucide="chart-pie"></i>Overview</a>
+    <a href="#squads"><i data-lucide="server"></i>Live squads</a>
+    <a href="#logs"><i data-lucide="terminal"></i>Live logs</a>
+    <a href="#tools"><i data-lucide="wand-sparkles"></i>Quick tools</a>
+    <a href="#engine"><i data-lucide="sliders-horizontal"></i>Engine</a>
+    <a href="#coupons"><i data-lucide="ticket"></i>Coupons</a>
+    <a href="#users"><i data-lucide="users"></i>Users</a>
+    <a href="#history"><i data-lucide="history"></i>History</a>
+  </nav>
+
+  <div class="bulk">
+    <button class="btn sm" type="button" data-bulk="sync_guilds"><i data-lucide="refresh-cw"></i>Sync all guilds</button>
+    <button class="btn sm" type="button" data-bulk="resume_all"><i data-lucide="play"></i>Resume all bots</button>
+    <button class="btn sm" type="button" data-bulk="pause_all"><i data-lucide="pause"></i>Pause all bots</button>
+    <button class="btn sm" type="button" data-bulk="restart_all"><i data-lucide="rotate-cw"></i>Restart all squads</button>
+    <button class="btn sm danger" type="button" data-bulk="clear_logs"><i data-lucide="eraser"></i>Clear logs</button>
+  </div>
+
+  <section class="stats" id="overview">
+    <div class="stat"><div class="lbl">Total users</div><div class="val" id="st-users">0</div></div>
+    <div class="stat"><div class="lbl">Credits remaining</div><div class="val" id="st-credits">0</div></div>
+    <div class="stat"><div class="lbl">Bots online</div><div class="val" id="st-bots">0</div></div>
+    <div class="stat"><div class="lbl">Live matches</div><div class="val" id="st-matches">0</div></div>
+    <div class="stat"><div class="lbl">Live glory</div><div class="val" id="st-glory">0</div></div>
+    <div class="stat"><div class="lbl">Coupons</div><div class="val" id="st-coupons">0</div></div>
+  </section>
+
+  <section class="card" id="squads">
+    <div class="card-head">
+      <div class="card-l"><div class="card-ic"><i data-lucide="server"></i></div><div class="card-title">Live squads and guild control</div></div>
+      <span class="tag" id="adm-sq-cnt">0 squads</span>
+    </div>
+    <div class="scroll short" id="squads-box"><div class="empty"><i data-lucide="server"></i>Loading squads…</div></div>
+  </section>
+
+  <div class="grid" id="tools">
+    <section class="card" id="notices">
+      <div class="card-head">
+        <div class="card-l"><div class="card-ic"><i data-lucide="megaphone"></i></div><div class="card-title">Create notice (site-wide)</div></div>
+      </div>
+      <div class="card-body">
+        <div class="info"><i data-lucide="info"></i><div>Users see this popup each time they open the dashboard until they dismiss it or you delete it.</div></div>
+        <div class="field"><label for="nt-title">Title</label><input class="input" id="nt-title" type="text" placeholder="e.g. Important update"></div>
+        <div class="field"><label for="nt-msg">Message</label><textarea class="input" id="nt-msg" placeholder="e.g. Server maintenance tonight"></textarea></div>
+        <button class="btn primary block" id="nt-post" type="button"><i data-lucide="plus"></i>Post notice</button>
+        <div id="nt-resp" class="msg"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-l"><div class="card-ic"><i data-lucide="ticket"></i></div><div class="card-title">Create coupons</div></div>
+      </div>
+      <div class="card-body">
+        <div class="info"><i data-lucide="info"></i><div><b>1 credit = 1 bot.</b> Generate 1 to 20 codes at once.</div></div>
+        <div class="form2">
+          <div class="field"><label for="cp-credits">Credits each</label><input class="input num" id="cp-credits" type="number" min="1" max="1000" value="4"></div>
+          <div class="field"><label for="cp-count">Quantity (1–20)</label><input class="input num" id="cp-count" type="number" min="1" max="20" value="1"></div>
+        </div>
+        <button class="btn primary block" id="cp-gen" type="button"><i data-lucide="plus"></i>Generate coupons</button>
+        <div id="cp-msg" class="msg"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-l"><div class="card-ic"><i data-lucide="user-plus"></i></div><div class="card-title">Add credits manually</div></div>
+      </div>
+      <div class="card-body">
+        <div class="info"><i data-lucide="info"></i><div>Add credits directly to a user's account.</div></div>
+        <div class="field"><label for="ac-user">Username</label><input class="input" id="ac-user" type="text" placeholder="username" autocomplete="off"></div>
+        <div class="field"><label for="ac-amt">Amount</label><input class="input num" id="ac-amt" type="number" value="10"></div>
+        <button class="btn primary block" id="ac-add" type="button"><i data-lucide="coins"></i>Add credits</button>
+        <div id="ac-msg" class="msg"></div>
+      </div>
+    </section>
+
+    <section class="card" id="engine">
+      <div class="card-head">
+        <div class="card-l"><div class="card-ic"><i data-lucide="sliders-horizontal"></i></div><div class="card-title">Engine live tuning</div></div>
+      </div>
+      <div class="card-body">
+        <div class="info"><i data-lucide="zap"></i><div>Adjust parallel limits and timeouts live without restarting the server. Set <b>0</b> for unlimited parallel matches.</div></div>
+        <div class="form2">
+          <div class="field"><label for="eng-conc">Max parallel matches (0 = unlimited)</label><input class="input num" id="eng-conc" type="number" min="0" max="100" value="0"></div>
+          <div class="field"><label for="eng-idle">Match idle timeout (sec)</label><input class="input num" id="eng-idle" type="number" min="8" max="300" value="22"></div>
+          <div class="field"><label for="eng-search">Search timeout (sec)</label><input class="input num" id="eng-search" type="number" min="15" max="180" value="45"></div>
+          <div class="field"><label for="eng-ttl">Token cache TTL (sec)</label><input class="input num" id="eng-ttl" type="number" min="300" max="43200" value="21600"></div>
+        </div>
+        <button class="btn primary block" id="eng-apply" type="button"><i data-lucide="check"></i>Apply settings live</button>
+        <div id="eng-msg" class="msg"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-l"><div class="card-ic"><i data-lucide="list"></i></div><div class="card-title">Active notices</div></div>
+      </div>
+      <div class="scroll tiny" id="notices-box"><div class="empty"><i data-lucide="megaphone"></i>No notices</div></div>
+    </section>
+  </div>
+
+  <section class="card" id="coupons">
+    <div class="card-head">
+      <div class="card-l"><div class="card-ic"><i data-lucide="ticket"></i></div><div class="card-title">All coupons</div></div>
+      <div class="card-tools">
+        <button class="chip active" type="button" data-cf="all">All</button>
+        <button class="chip" type="button" data-cf="unused">Unused</button>
+        <button class="chip" type="button" data-cf="used">Used</button>
+        <button class="btn sm danger" id="clear-used" type="button"><i data-lucide="trash-2"></i>Clear used</button>
+      </div>
+    </div>
+    <div class="scroll" id="coupons-box"><div class="empty"><i data-lucide="ticket"></i>Loading…</div></div>
+  </section>
+
+  <section class="card" id="logs">
+    <div class="card-head">
+      <div class="card-l"><div class="card-ic"><i data-lucide="terminal"></i></div><div class="card-title">Live console logs</div></div>
+      <div class="card-tools">
+        <button class="chip active" type="button" data-lf="all">All</button>
+        <button class="chip" type="button" data-lf="match">Matches</button>
+        <button class="chip" type="button" data-lf="error">Errors</button>
+      </div>
+    </div>
+    <div class="scroll mid" id="logs-box"><div class="empty"><i data-lucide="terminal"></i>Loading logs…</div></div>
+  </section>
+
+  <section class="card" id="users">
+    <div class="card-head">
+      <div class="card-l"><div class="card-ic"><i data-lucide="users"></i></div><div class="card-title">All users</div></div>
+      <button class="btn sm" id="toggle-user" type="button"><i data-lucide="user-plus"></i>New user</button>
+    </div>
+    <div class="create-user" id="create-user-box">
+      <div class="create-grid">
+        <div class="field"><label for="nu-name">Username</label><input class="input" id="nu-name" type="text" placeholder="username" autocomplete="off"></div>
+        <div class="field"><label for="nu-pw">Password (min 4)</label><input class="input" id="nu-pw" type="text" placeholder="password" autocomplete="off"></div>
+        <div class="field"><label for="nu-cr">Credits</label><input class="input num" id="nu-cr" type="number" min="0" value="4"></div>
+        <button class="btn primary" id="nu-create" type="button" style="height:40px"><i data-lucide="check"></i>Create</button>
+      </div>
+    </div>
+    <div class="scroll" id="users-box"><div class="empty"><i data-lucide="users"></i>Loading…</div></div>
+  </section>
+
+  <section class="card" id="history">
+    <div class="card-head">
+      <div class="card-l"><div class="card-ic"><i data-lucide="history"></i></div><div class="card-title">Launch history (all users)</div></div>
+    </div>
+    <div class="scroll" id="history-box"><div class="empty"><i data-lucide="history"></i>Loading…</div></div>
+  </section>
+</div>
+</div>
+
+<div class="toasts" id="toast-wrap" aria-live="polite"></div>
+
+<div class="overlay" id="adm-pop-bg">
+  <div class="pop" id="adm-pop-card" role="alertdialog" aria-modal="true">
+    <div class="pop-head">
+      <div class="pop-ic"><i data-lucide="shield"></i></div>
+      <div>
+        <div class="pop-ey">Admin control</div>
+        <div class="pop-tt" id="adm-pop-tt">Confirm action</div>
+      </div>
+    </div>
+    <div class="pop-msg" id="adm-pop-msg"></div>
+    <input class="input pop-input" id="adm-pop-input" type="text" hidden>
+    <div class="pop-acts">
+      <button type="button" class="btn" id="adm-pop-no">Cancel</button>
+      <button type="button" class="btn ok" id="adm-pop-yes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+let _couponFilter = "all";
+let _logFilter = "all";
+let _adminStarted = false;
+let _admTouchUntil = 0;
+let _iconQueued = false;
+
+function icons(){
+  if(!window.lucide || _iconQueued) return;
+  _iconQueued = true;
+  requestAnimationFrame(() => { _iconQueued = false; lucide.createIcons(); });
+}
+
+new MutationObserver(records => {
+  const hit = records.some(r => [...r.addedNodes].some(n => n.nodeType === 1 && (n.matches("i[data-lucide]") || n.querySelector("i[data-lucide]"))));
+  if(hit) icons();
+}).observe(document.body, {childList:true, subtree:true});
+
+function applyTheme(theme){
+  root.dataset.theme = theme;
+  metaTheme.content = theme === "light" ? "#ffffff" : "#000000";
+  try { localStorage.setItem("ffg-theme", theme); } catch (e) {}
+}
+applyTheme(root.dataset.theme === "light" ? "light" : "dark");
+document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => applyTheme(root.dataset.theme === "light" ? "dark" : "light")));
+
+function esc(s){return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+
+function toast(msg, type="info"){
+  const w = $("toast-wrap");
+  const t = document.createElement("div");
+  t.className = "toast " + type;
+  const ic = document.createElement("i");
+  ic.dataset.lucide = type === "success" ? "circle-check" : type === "error" ? "circle-alert" : "info";
+  const sp = document.createElement("span");
+  sp.textContent = msg;
+  t.append(ic, sp);
+  w.appendChild(t);
+  setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+function showMsg(el, ok, text){
+  el.className = "msg show " + (ok ? "ok" : "err");
+  el.innerHTML = `<i data-lucide="${ok ? "circle-check" : "circle-alert"}"></i><span></span>`;
+  el.querySelector("span").textContent = text;
+}
+
+function clearMsg(el){
+  el.className = "msg";
+  el.replaceChildren();
+}
+
+function setBtn(btn, icon, text){
+  btn.innerHTML = `<i data-lucide="${icon}"${icon === "loader-circle" ? ' class="spin"' : ""}></i><span>${esc(text)}</span>`;
+}
+
+async function submitPw(e){
+  e.preventDefault();
+  const pw = $("pw").value;
+  const err = $("lg-err");
+  const btn = $("login-btn");
+  err.textContent = "";
+  btn.disabled = true;
+  setBtn(btn, "loader-circle", "Verifying access");
+  try{
+    const r = await fetch("/api/admin/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({password: pw})});
+    const d = await r.json();
+    if(d.ok) showAdminContent();
+    else err.textContent = d.error || "Wrong password";
+  }catch(ex){
+    err.textContent = "Network error";
+  }finally{
+    btn.disabled = false;
+    setBtn(btn, "unlock", "Unlock admin");
+  }
+}
+
+window.addEventListener("touchmove", () => { _admTouchUntil = Date.now() + 900; }, {passive:true});
+window.addEventListener("scroll", () => { if(window.innerWidth <= 768) _admTouchUntil = Date.now() + 700; }, {passive:true});
+
+function showAdminContent(){
+  $("login-screen").hidden = true;
+  $("admin-content").hidden = false;
+  if(_adminStarted) return;
+  _adminStarted = true;
+  refreshAll();
+  setInterval(() => {
+    if(document.visibilityState !== "visible") return;
+    if(Date.now() < _admTouchUntil) return;
+    refreshAll();
+  }, 8000);
+}
+
+function refreshAll(){
+  loadStats(); loadSquads(); loadLogs(); loadEngineSettings(); loadCoupons(); loadUsers(); loadNotices(); loadHistory();
+}
+
+async function checkSession(){
+  try{
+    const r = await fetch("/api/auth/me");
+    const d = await r.json();
+    if(d.ok && d.is_admin) showAdminContent();
+  }catch(e){}
+}
+
+async function loadStats(){
+  try{
+    const r = await fetch("/api/admin/stats");
+    const d = await r.json();
+    if(!d.ok) return;
+    $("st-users").textContent = d.total_users;
+    $("st-credits").textContent = d.total_credits;
+    $("st-bots").textContent = `${d.online_bots || 0}/${d.total_bots || 0}`;
+    $("st-matches").textContent = d.active_matches || 0;
+    $("st-glory").textContent = Number(d.total_glory || 0).toLocaleString();
+    $("st-coupons").textContent = d.total_coupons;
+  }catch(e){}
+}
+
+async function bulkAction(action){
+  if(action === "clear_logs" && !(await adminConfirm("Clear logs", "Clear all live console logs from memory?"))) return;
+  if(action === "restart_all" && !(await adminConfirm("Restart all squads", "Reconnect every active squad and restart matchmaking?"))) return;
+  try{
+    const r = await fetch("/api/admin/bulk", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action})});
+    const d = await r.json();
+    const okMsg = action === "sync_guilds" ? `Synced ${d.synced || 0} guilds`
+      : action === "restart_all" ? `Restarted ${d.restarted || 0} bots`
+      : "Action completed";
+    toast(d.ok ? okMsg : (d.error || "Failed"), d.ok ? "success" : "error");
+    refreshAll();
+  }catch(e){ toast("Network error", "error"); }
+}
+
+function setLogFilter(mode, btn){
+  _logFilter = mode || "all";
+  document.querySelectorAll("[data-lf]").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  loadLogs();
+}
+
+async function loadLogs(){
+  try{
+    const r = await fetch("/api/admin/logs");
+    const d = await r.json();
+    const box = $("logs-box");
+    let items = d.ok ? (d.logs || []) : [];
+    if(_logFilter === "match") items = items.filter(x => /match|team|squad|glory/i.test(String(x.message || "")));
+    if(_logFilter === "error") items = items.filter(x => ["error","warning"].includes(String(x.level || "").toLowerCase()) || /err|fail|timeout|disconnect/i.test(String(x.message || "")));
+    items = items.slice(-60).reverse();
+    if(!items.length){
+      box.innerHTML = '<div class="empty"><i data-lucide="terminal"></i>No matching logs</div>';
+      return;
+    }
+    box.innerHTML = items.map(x => {
+      const lvl = String(x.level || "info").toLowerCase();
+      return `<div class="log ${esc(lvl)}"><span class="t">[${esc(x.time || "")}]</span><span class="m">${esc(x.message || "")}</span></div>`;
+    }).join("");
+  }catch(e){}
+}
+
+async function loadSquads(){
+  try{
+    const r = await fetch("/api/admin/squads");
+    const d = await r.json();
+    const box = $("squads-box");
+    const teams = d.ok ? (d.teams || []) : [];
+    $("adm-sq-cnt").textContent = `${teams.length} squad${teams.length === 1 ? "" : "s"}`;
+    if(!teams.length){
+      box.innerHTML = '<div class="empty"><i data-lucide="server"></i>No active squads</div>';
+      return;
+    }
+    box.innerHTML = teams.map(t => {
+      const gid = String(t.group_id || t.clan_id || "");
+      const cName = (t.clan_info && t.clan_info.clan_name) || t.clan_name || ("Guild " + (t.clan_id || ""));
+      return `<div class="row">
+        <div class="row-main">
+          <div class="row-title">#${esc(gid)} · ${esc(cName)} <span class="tag">${esc(t.region || "BD")}</span></div>
+          <div class="row-meta">
+            <span><b>${t.alive_bots || 0}/${t.count || 4}</b> bots</span>
+            <span><b>${t.active_matches || 0}</b> live</span>
+            <span><b>${t.matches_played || 0}</b> done</span>
+            <span>Guild <b>${Number(t.group_glory || 0).toLocaleString()} G</b></span>
+          </div>
+        </div>
+        <div class="row-acts">
+          <button class="act" type="button" data-act="team" data-gid="${escAttr(gid)}" data-action="toggle_pause"><i data-lucide="pause"></i>Pause / run</button>
+          <button class="act" type="button" data-act="team" data-gid="${escAttr(gid)}" data-action="restart"><i data-lucide="rotate-cw"></i>Restart</button>
+          <button class="act danger" type="button" data-act="team-del" data-gid="${escAttr(gid)}"><i data-lucide="trash-2"></i>Delete</button>
+        </div>
+      </div>`;
+    }).join("");
+  }catch(e){}
+}
+
+function escAttr(s){return esc(s);}
+
+async function admTeamAct(gid, action){
+  if(action === "restart" && !(await adminConfirm("Restart squad #" + gid, "Reconnect all bots in squad #" + gid + "?"))) return;
+  try{
+    await fetch("/api/team/action", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({group_id: gid, action})});
+    toast("Updated squad #" + gid, "success");
+    setTimeout(refreshAll, 500);
+  }catch(e){ toast("Action failed", "error"); }
+}
+
+async function admTeamDel(gid){
+  if(!(await adminConfirm("Delete squad #" + gid, "Stop and permanently remove squad #" + gid + "?"))) return;
+  try{
+    await fetch("/api/team/delete", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({group_id: gid})});
+    toast("Deleted squad #" + gid, "success");
+    setTimeout(refreshAll, 500);
+  }catch(e){ toast("Delete failed", "error"); }
+}
+
+async function loadEngineSettings(){
+  try{
+    const r = await fetch("/api/admin/settings");
+    const d = await r.json();
+    if(!d.ok) return;
+    const setIfIdle = (id, v) => { const el = $(id); if(el && document.activeElement !== el) el.value = v; };
+    setIfIdle("eng-conc", d.max_concurrent_matches);
+    setIfIdle("eng-idle", d.match_idle_timeout);
+    setIfIdle("eng-search", d.match_search_timeout);
+    setIfIdle("eng-ttl", d.token_cache_ttl);
+  }catch(e){}
+}
+
+async function saveEngineSettings(){
+  const payload = {
+    max_concurrent_matches: parseInt($("eng-conc").value || "0", 10),
+    match_idle_timeout: parseFloat($("eng-idle").value || "22"),
+    match_search_timeout: parseFloat($("eng-search").value || "45"),
+    token_cache_ttl: parseInt($("eng-ttl").value || "21600", 10)
+  };
+  const msg = $("eng-msg");
+  try{
+    const r = await fetch("/api/admin/settings", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload)});
+    const d = await r.json();
+    if(d.ok){
+      showMsg(msg, true, "Settings applied live");
+      toast("Engine settings updated", "success");
+    } else {
+      showMsg(msg, false, d.error || "Failed");
+    }
+  }catch(e){ toast("Network error", "error"); }
+}
+
+async function createNotice(){
+  const title = $("nt-title").value.trim();
+  const message = $("nt-msg").value.trim();
+  const resp = $("nt-resp");
+  clearMsg(resp);
+  if(!title || !message){ toast("Title and message are required", "error"); return; }
+  try{
+    const r = await fetch("/api/admin/notice/create", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({title, message})});
+    const d = await r.json();
+    if(d.ok){
+      showMsg(resp, true, "Notice posted");
+      $("nt-title").value = "";
+      $("nt-msg").value = "";
+      toast("Notice posted", "success");
+      loadNotices();
+    } else {
+      showMsg(resp, false, d.error || "Failed");
+    }
+  }catch(e){ toast("Network error", "error"); }
+}
+
+async function loadNotices(){
+  try{
+    const r = await fetch("/api/admin/notices");
+    const d = await r.json();
+    const box = $("notices-box");
+    if(!d.ok || !d.notices || !d.notices.length){
+      box.innerHTML = '<div class="empty"><i data-lucide="megaphone"></i>No notices</div>';
+      return;
+    }
+    box.innerHTML = d.notices.map(n => `
+      <div class="row">
+        <div class="row-main">
+          <div class="row-title">${esc(n.title)}</div>
+          <div class="row-meta" style="color:var(--text-2)">${esc(String(n.message || "").slice(0, 120))}</div>
+        </div>
+        <div class="row-acts">
+          <button class="act danger" type="button" data-act="notice-del" data-id="${escAttr(n.id)}"><i data-lucide="trash-2"></i>Delete</button>
+        </div>
+      </div>`).join("");
+  }catch(e){}
+}
+
+function adminConfirm(title, message, withInput=false, placeholder="", okLabel="Confirm"){
+  const bg = $("adm-pop-bg");
+  const inp = $("adm-pop-input");
+  const yes = $("adm-pop-yes");
+  const no = $("adm-pop-no");
+  $("adm-pop-tt").textContent = title || "Confirm";
+  $("adm-pop-msg").textContent = message || "";
+  inp.hidden = !withInput;
+  inp.value = "";
+  inp.placeholder = placeholder || "";
+  yes.textContent = okLabel;
+  bg.classList.add("active");
+  if(withInput) setTimeout(() => inp.focus(), 50);
+  return new Promise(res => {
+    const done = v => {
+      bg.classList.remove("active");
+      yes.onclick = null;
+      no.onclick = null;
+      bg.onclick = null;
+      res(v);
+    };
+    yes.onclick = () => done(withInput ? inp.value : true);
+    no.onclick = () => done(withInput ? null : false);
+    bg.onclick = e => { if(e.target === bg) done(withInput ? null : false); };
+  });
+}
+
+async function dismissNotice(id){
+  if(!(await adminConfirm("Delete notice", "Remove this notice for all users?"))) return;
+  try{
+    await fetch("/api/admin/notice/dismiss", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({id})});
+    toast("Notice deleted", "success");
+    loadNotices();
+  }catch(e){ toast("Failed", "error"); }
+}
+
+async function createCoupon(){
+  const credits = parseInt($("cp-credits").value, 10);
+  const count = Math.max(1, Math.min(20, parseInt($("cp-count").value || "1", 10)));
+  const msg = $("cp-msg");
+  clearMsg(msg);
+  if(!credits || credits < 1){ toast("Credits must be at least 1", "error"); return; }
+  try{
+    const r = await fetch("/api/admin/coupon/create", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({credits, count})});
+    const d = await r.json();
+    if(d.ok){
+      const list = d.codes || [d.code];
+      if(list.length > 1){
+        msg.className = "msg show ok";
+        msg.innerHTML = `<i data-lucide="circle-check"></i><span></span>`;
+        msg.querySelector("span").textContent = `Generated ${list.length} codes at ${d.credits} credits each.`;
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "act";
+        copyBtn.type = "button";
+        copyBtn.dataset.act = "copy";
+        copyBtn.dataset.code = list.join("\n");
+        copyBtn.innerHTML = '<i data-lucide="copy"></i>Copy all';
+        msg.appendChild(copyBtn);
+      } else {
+        showMsg(msg, true, `${d.code} · ${d.credits} credits`);
+      }
+      toast(`Created ${list.length} coupon${list.length === 1 ? "" : "s"}`, "success");
+      loadCoupons();
+      loadStats();
+    } else {
+      showMsg(msg, false, d.error || "Failed");
+    }
+  }catch(e){ toast("Network error", "error"); }
+}
+
+async function addCredits(){
+  const username = $("ac-user").value.trim();
+  const amount = parseInt($("ac-amt").value, 10);
+  const msg = $("ac-msg");
+  clearMsg(msg);
+  if(!username){ toast("Username is required", "error"); return; }
+  if(!amount){ toast("Amount is required", "error"); return; }
+  try{
+    const r = await fetch("/api/admin/credits/add", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, amount})});
+    const d = await r.json();
+    if(d.ok){
+      showMsg(msg, true, "Added. New balance: " + d.new_balance);
+      toast("Credits added", "success");
+      loadUsers();
+      loadStats();
+    } else {
+      showMsg(msg, false, d.error || "Failed");
+    }
+  }catch(e){ toast("Network error", "error"); }
+}
+
+function setCouponFilter(mode, btn){
+  _couponFilter = mode;
+  document.querySelectorAll("[data-cf]").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  loadCoupons();
+}
+
+async function deleteCoupon(code){
+  if(!(await adminConfirm("Delete coupon", "Delete coupon " + code + "?"))) return;
+  try{
+    await fetch("/api/admin/coupon/delete", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({code})});
+    toast("Deleted " + code, "success");
+    loadCoupons();
+    loadStats();
+  }catch(e){ toast("Failed", "error"); }
+}
+
+async function clearUsedCoupons(){
+  if(!(await adminConfirm("Clear used coupons", "Remove all already redeemed coupons?"))) return;
+  try{
+    const r = await fetch("/api/admin/coupon/delete", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({mode:"used"})});
+    const d = await r.json();
+    toast("Cleared " + (d.removed || 0) + " used coupons", "success");
+    loadCoupons();
+    loadStats();
+  }catch(e){ toast("Failed", "error"); }
+}
+
+async function loadCoupons(){
+  try{
+    const r = await fetch("/api/admin/coupons");
+    const d = await r.json();
+    const box = $("coupons-box");
+    let list = d.ok ? (d.coupons || []) : [];
+    if(_couponFilter === "unused") list = list.filter(c => !c.used_by);
+    if(_couponFilter === "used") list = list.filter(c => Boolean(c.used_by));
+    if(!list.length){
+      box.innerHTML = '<div class="empty"><i data-lucide="ticket"></i>No matching coupons</div>';
+      return;
+    }
+    box.innerHTML = list.map(c => `
+      <div class="row">
+        <div class="row-main">
+          <div class="row-code">${esc(c.code)}</div>
+          <div class="row-meta">
+            <span><b>${c.credits}</b> credits</span>
+            ${c.used_by ? `<span class="used">Used by <b>${esc(c.used_by)}</b></span>` : '<span class="free">Unused</span>'}
+          </div>
+        </div>
+        <div class="row-acts">
+          <button class="act" type="button" data-act="copy" data-code="${escAttr(c.code)}"><i data-lucide="copy"></i>Copy</button>
+          <button class="act danger icon" type="button" data-act="coupon-del" data-code="${escAttr(c.code)}" aria-label="Delete coupon"><i data-lucide="trash-2"></i></button>
+        </div>
+      </div>`).join("");
+  }catch(e){}
+}
+
+async function admQuickCredit(username, delta){
+  try{
+    const r = await fetch("/api/admin/credits/add", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, amount: delta})});
+    const d = await r.json();
+    toast(d.ok ? `${username}: ${d.new_balance} credits` : (d.error || "Failed"), d.ok ? "success" : "error");
+    loadUsers();
+    loadStats();
+  }catch(e){ toast("Network error", "error"); }
+}
+
+async function admResetPw(username){
+  const pw = await adminConfirm("Reset password", "Enter a new password (min 4 characters) for " + username, true, "New password", "Update password");
+  if(pw === null) return;
+  const next = String(pw).trim();
+  if(next.length < 4){ toast("Minimum 4 characters required", "error"); return; }
+  try{
+    const r = await fetch("/api/admin/user/action", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, action:"reset_password", password: next})});
+    const d = await r.json();
+    toast(d.ok ? "Password updated for " + username : (d.error || "Failed"), d.ok ? "success" : "error");
+  }catch(e){ toast("Network error", "error"); }
+}
+
+function toggleCreateUserBox(){
+  $("create-user-box").classList.toggle("show");
+}
+
+async function admCreateUser(){
+  const username = $("nu-name").value.trim().toLowerCase();
+  const password = $("nu-pw").value.trim();
+  const credits = parseInt($("nu-cr").value || "0", 10);
+  if(username.length < 3){ toast("Username must be at least 3 characters", "error"); return; }
+  if(password.length < 4){ toast("Password must be at least 4 characters", "error"); return; }
+  try{
+    const r = await fetch("/api/admin/user/action", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, action:"create_user", password, credits})});
+    const d = await r.json();
+    if(d.ok){
+      toast("Created user @" + d.username, "success");
+      $("nu-name").value = "";
+      $("nu-pw").value = "";
+      toggleCreateUserBox();
+      loadUsers();
+      loadStats();
+    } else {
+      toast(d.error || "Failed", "error");
+    }
+  }catch(e){ toast("Network error", "error"); }
+}
+
+async function admDeleteUser(username){
+  if(!(await adminConfirm("Delete user", "Permanently delete user " + username + "?"))) return;
+  try{
+    const r = await fetch("/api/admin/user/action", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username, action:"delete_user"})});
+    const d = await r.json();
+    toast(d.ok ? "Deleted user " + username : (d.error || "Failed"), d.ok ? "success" : "error");
+    loadUsers();
+    loadStats();
+  }catch(e){ toast("Network error", "error"); }
+}
+
+async function loadUsers(){
+  try{
+    const r = await fetch("/api/admin/users");
+    const d = await r.json();
+    const box = $("users-box");
+    if(!d.ok || !d.users || !d.users.length){
+      box.innerHTML = '<div class="empty"><i data-lucide="users"></i>No users yet</div>';
+      return;
+    }
+    box.innerHTML = d.users.map(u => `
+      <div class="row">
+        <div class="row-main">
+          <div class="row-title">${esc(u.username)} <span class="tag">${esc(u.credits)} cr</span></div>
+          <div class="row-meta">${(u.guilds || []).length} squads launched</div>
+        </div>
+        <div class="row-acts">
+          <button class="act" type="button" data-act="credit" data-user="${escAttr(u.username)}" data-delta="10">+10</button>
+          <button class="act" type="button" data-act="credit" data-user="${escAttr(u.username)}" data-delta="-10">−10</button>
+          <button class="act" type="button" data-act="reset-pw" data-user="${escAttr(u.username)}"><i data-lucide="key-round"></i>Password</button>
+          <button class="act danger icon" type="button" data-act="user-del" data-user="${escAttr(u.username)}" aria-label="Delete user"><i data-lucide="trash-2"></i></button>
+        </div>
+      </div>`).join("");
+  }catch(e){}
+}
+
+async function loadHistory(){
+  try{
+    const r = await fetch("/api/admin/history");
+    const d = await r.json();
+    const box = $("history-box");
+    if(!d.ok || !d.history || !d.history.length){
+      box.innerHTML = '<div class="empty"><i data-lucide="history"></i>No history yet</div>';
+      return;
+    }
+    box.innerHTML = d.history.map(h => {
+      const ts = h.at ? new Date(h.at * 1000).toLocaleString() : "—";
+      return `<div class="row">
+        <div class="row-main">
+          <div class="row-title">@${esc(h.username)} → ${esc(h.guild_name || h.guild_id)}</div>
+          <div class="row-meta">${esc(h.region || "BD")} · ${h.count} bots · ${ts}</div>
+        </div>
+      </div>`;
+    }).join("");
+  }catch(e){}
+}
+
+async function copyCode(code){
+  try{
+    await navigator.clipboard.writeText(code);
+    toast("Copied", "success");
+  }catch(e){
+    toast("Could not copy to clipboard", "error");
+  }
+}
+
+async function manualRefreshAdmin(){
+  const btn = $("refresh-admin");
+  btn.disabled = true;
+  setBtn(btn, "loader-circle", "Refreshing");
+  try{ refreshAll(); }
+  finally{
+    setTimeout(() => { btn.disabled = false; setBtn(btn, "refresh-cw", "Refresh data"); }, 600);
+  }
+}
+
+async function logout(){
+  await fetch("/api/auth/logout", {method:"POST"});
+  location.href = "/admin-panel";
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act],[data-bulk],[data-cf],[data-lf]");
+  if(!el) return;
+  if(el.dataset.bulk){ bulkAction(el.dataset.bulk); return; }
+  if(el.dataset.cf){ setCouponFilter(el.dataset.cf, el); return; }
+  if(el.dataset.lf){ setLogFilter(el.dataset.lf, el); return; }
+  const d = el.dataset;
+  switch(d.act){
+    case "team": admTeamAct(d.gid, d.action); break;
+    case "team-del": admTeamDel(d.gid); break;
+    case "copy": copyCode(d.code); break;
+    case "coupon-del": deleteCoupon(d.code); break;
+    case "notice-del": dismissNotice(d.id); break;
+    case "credit": admQuickCredit(d.user, Number(d.delta)); break;
+    case "reset-pw": admResetPw(d.user); break;
+    case "user-del": admDeleteUser(d.user); break;
+  }
+});
+
+$("login-form").addEventListener("submit", submitPw);
+$("pw-toggle").addEventListener("click", () => {
+  const input = $("pw");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  const btn = $("pw-toggle");
+  btn.setAttribute("aria-pressed", String(show));
+  btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  btn.innerHTML = `<i data-lucide="${show ? "eye-off" : "eye"}"></i>`;
+});
+$("logout-btn").addEventListener("click", logout);
+$("refresh-admin").addEventListener("click", manualRefreshAdmin);
+$("nt-post").addEventListener("click", createNotice);
+$("cp-gen").addEventListener("click", createCoupon);
+$("ac-add").addEventListener("click", addCredits);
+$("eng-apply").addEventListener("click", saveEngineSettings);
+$("clear-used").addEventListener("click", clearUsedCoupons);
+$("toggle-user").addEventListener("click", toggleCreateUserBox);
+$("nu-create").addEventListener("click", admCreateUser);
+$("admin-search").addEventListener("input", e => {
+  const query = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#notices-box .row,#coupons-box .row,#users-box .row,#history-box .row").forEach(row => {
+    row.hidden = query !== "" && !row.textContent.toLowerCase().includes(query);
+  });
+});
+document.querySelectorAll(".admin-nav a").forEach(link => link.addEventListener("click", () => {
+  document.querySelectorAll(".admin-nav a").forEach(item => item.classList.remove("active"));
+  link.classList.add("active");
+}));
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && $("adm-pop-bg").classList.contains("active")) $("adm-pop-no").click();
+});
+
+icons();
+checkSession();
+</script>
+</body>
+</html>
